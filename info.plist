@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>com.random-feedly.workflow</string>
+	<key>category</key>
+	<string>Productivity</string>
+	<key>connections</key>
+	<dict>
+		<key>F1E2D3C4-B5A6-9788-1234-567890ABCDEF</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>A1B2C3D4-E5F6-7890-ABCD-EF1234567890</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+			</dict>
+		</array>
+		<key>A1B2C3D4-E5F6-7890-ABCD-EF1234567890</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>B2C3D4E5-F6G7-8901-BCDE-F23456789012</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>Taisuke Mino</string>
+	<key>description</key>
+	<string>Randomly select and open articles from your Feedly feeds and saved articles</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Random Feedly</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>keyword</key>
+				<string>feedly</string>
+				<key>subtext</key>
+				<string>Random article from feeds and saved articles</string>
+				<key>text</key>
+				<string>Random Feedly Article</string>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.keyword</string>
+			<key>uid</key>
+			<string>F1E2D3C4-B5A6-9788-1234-567890ABCDEF</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>python3 random_feedly.py "{query}"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>A1B2C3D4-E5F6-7890-ABCD-EF1234567890</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>browser</key>
+				<string></string>
+				<key>spaces</key>
+				<string></string>
+				<key>url</key>
+				<string>{query}</string>
+				<key>utf8</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.openurl</string>
+			<key>uid</key>
+			<string>B2C3D4E5-F6G7-8901-BCDE-F23456789012</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>## Random Feedly Workflow
+
+Randomly select and open articles from your Feedly feeds and saved articles.
+
+### Setup
+1. Get a Feedly developer token from: https://feedly.com/v3/auth/dev
+2. Configure the workflow environment variable:
+   - Right-click the workflow → "Configure Workflow Environment Variables"
+   - Add: FEEDLY_TOKEN = your-feedly-developer-token
+
+### Usage
+- `feedly` - Random from all sources (feeds + saved)
+- `feedly feeds` - Random from feeds only  
+- `feedly saved` - Random from saved articles only
+
+### Features
+- Smart caching (5 minutes)
+- Pulls from up to 10 feeds
+- Access to 100 saved articles
+- Error logging
+
+### Troubleshooting
+- Check your Feedly token is valid (30-day expiry)
+- Look at ~/.alfred_random_feedly.log for errors
+- Rate limits may apply for frequent use</string>
+	<key>uidata</key>
+	<dict>
+		<key>F1E2D3C4-B5A6-9788-1234-567890ABCDEF</key>
+		<dict>
+			<key>xpos</key>
+			<integer>40</integer>
+			<key>ypos</key>
+			<integer>40</integer>
+		</dict>
+		<key>A1B2C3D4-E5F6-7890-ABCD-EF1234567890</key>
+		<dict>
+			<key>xpos</key>
+			<integer>240</integer>
+			<key>ypos</key>
+			<integer>40</integer>
+		</dict>
+		<key>B2C3D4E5-F6G7-8901-BCDE-F23456789012</key>
+		<dict>
+			<key>xpos</key>
+			<integer>440</integer>
+			<key>ypos</key>
+			<integer>40</integer>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string></string>
+				<key>placeholder</key>
+				<string>Get your token from https://feedly.com/v3/auth/dev</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>Your Feedly developer access token</string>
+			<key>label</key>
+			<string>Feedly Token</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>FEEDLY_TOKEN</string>
+		</dict>
+	</array>
+	<key>version</key>
+	<string>1.0.0</string>
+	<key>webaddress</key>
+	<string>https://github.com</string>
+</dict>
+</plist>
