@@ -4,6 +4,10 @@
 
 Randomly select and open articles from your Feedly feeds and saved articles.
 
+## Installation
+
+Click [Random-Feedly.alfredworkflow](Random-Feedly.alfredworkflow) → View raw to install.
+
 ## Setup
 
 1. Get a Feedly developer token: https://feedly.com/v3/auth/dev
