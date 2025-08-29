@@ -25,6 +25,3 @@ Randomly select and open articles from your Feedly feeds and saved articles.
 - Caches articles for 5 minutes
 - Check `~/.alfred_random_feedly.log` for errors
 
----
-
-**Created by**: Taisuke Mino
